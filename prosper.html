@@ -1076,6 +1076,29 @@ function changeLanguage(lang) {
         if (sec === "spy" && lang === "es") {
             const sectorData = getSpySectorDataForDisplay();
             renderSpySectorBreakdown(sectorData.data, sectorData.status === "fallback" ? "fallback" : "cached");
+                const panelData = {
+            en: {
+                t: 'Live SPY Spreads Panel — <span style="text-decoration: line-through; text-decoration-color: #ef4444; text-decoration-thickness: 2px; color: #94a3b8;">$69.97</span> <span style="color: #34d399;">$9.97 / Year</span>',
+                d: '<strong>Unbeatable price &amp; service quality — 85% OFF Launch Offer!</strong> Access real-time SPY spread signals, institutional levels, and automated market commentary (updated every minute after 9:45 AM ET). <strong>One-time annual payment — No auto-renewal.</strong> <em>Limited-time offer for 1 month only; price returns to $69.97 afterward.</em>',
+                b: 'Open Live Panel (<span style="text-decoration: line-through; text-decoration-color: #ef4444; text-decoration-thickness: 2px; color: #cbd5e1;">$69.97</span> $9.97 / Year)'
+            },
+            es: {
+                t: 'Panel en Vivo de Spreads SPY — <span style="text-decoration: line-through; text-decoration-color: #ef4444; text-decoration-thickness: 2px; color: #94a3b8;">$69.97</span> <span style="color: #34d399;">$9.97 / Año</span>',
+                d: '<strong>¡Nadie nos supera en precio y calidad de servicio — 85% de descuento por lanzamiento!</strong> Accede a señales de spreads del SPY en tiempo real, niveles institucionales y análisis macro automatizado (actualizado cada minuto después de las 9:45 AM ET). <strong>Pago único anual — Sin renovación automática.</strong> <em>Oferta limitada solo por 1 mes; luego vuelve a $69.97.</em>',
+                b: 'Abrir Panel en Vivo (<span style="text-decoration: line-through; text-decoration-color: #ef4444; text-decoration-thickness: 2px; color: #cbd5e1;">$69.97</span> $9.97 / Año)'
+            },
+            fr: {
+                t: 'Panneau en Direct des Spreads SPY — <span style="text-decoration: line-through; text-decoration-color: #ef4444; text-decoration-thickness: 2px; color: #94a3b8;">69,97 $</span> <span style="color: #34d399;">9,97 $ / An</span>',
+                d: '<strong>Prix et qualité de service imbattables — 85 % de réduction de lancement !</strong> Accédez aux signaux de spreads SPY en temps réel, aux niveaux institutionnels et aux analyses macro automatisées (mis à jour chaque minute après 9h45 ET). <strong>Paiement annuel unique — Sans renouvellement automatique.</strong> <em>Offre limitée pendant 1 mois seulement ; le prix reviendra ensuite à 69,97 $.</em>',
+                b: 'Ouvrir le Panneau en Direct (<span style="text-decoration: line-through; text-decoration-color: #ef4444; text-decoration-thickness: 2px; color: #cbd5e1;">69,97 $</span> 9,97 $ / An)'
+            }
+        };
+        if (panelData[lang]) {
+            document.getElementById('panel-title').innerHTML = panelData[lang].t;
+            document.getElementById('panel-desc').innerHTML = panelData[lang].d;
+            document.getElementById('panel-btn').innerHTML = panelData[lang].b;
+        }
+
         }
 
         const backLink = document.createElement("a");
