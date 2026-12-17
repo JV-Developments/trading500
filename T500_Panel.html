@@ -1,1 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trading 500 Investments</title>
+  <style>
+    :root {
+      --bg:#0f172a; --card:#1e293b; --inner:#172337; --border:#334155;
+      --text:#e5edf7; --muted:#94a3b8; --blue:#38bdf8; --green:#34d399;
+      --red:#f87171; --gold:#fbbf24;
+    }
+    * { box-sizing:border-box; }
+
+    body {
+      margin:0; padding:28px 16px; background:var(--bg); color:var(--text);
+      font-family:Arial,Helvetica,sans-serif; line-height:1.55;
+    }
+
+    .wrap { width:100%; max-width:900px; margin:0 auto; }
+    .header { text-align:center; margin:0 0 24px; }
+
+    .brand {
+      color:var(--blue); font-size:13px; font-weight:700;
+      letter-spacing:2px; text-transform:uppercase;
+    }
+
+    h1 { margin:7px 0 4px; font-size:clamp(25px,4vw,34px); line-height:1.2; }
+    .subtitle { color:var(--muted); font-size:14px; }
+
+    .card {
+      background:var(--card); border:1px solid var(--border);
+      border-radius:18px; padding:24px; margin:0 0 18px;
+      box-shadow:0 12px 30px rgba(0,0,0,.16);
+    }
+
+    .price-label,.section-label {
+      color:var(--muted); font-size:12px; font-weight:700;
+      letter-spacing:1.2px; text-transform:uppercase;
+    }
+
+    .price {
+      margin:4px 0 0; color:#fff;
+      font-size:clamp(34px,7vw,48px); font-weight:800;
+      letter-spacing:-1px;
+    }
+
+    .ticker { color:var(--muted); font-size:13px; }
+
+    .decision-head {
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; margin-bottom:18px;
+    }
+
+    .decision-head h2 { margin:0; font-size:19px; }
+
+    .badge {
+      display:inline-flex; align-items:center; border-radius:999px;
+      padding:7px 13px; font-size:12px; font-weight:800;
+      letter-spacing:.7px;
+    }
+
+    .badge.cash { color:#cbd5e1; background:#334155; }
+    .badge.bulls { color:#052e24; background:var(--green); }
+    .badge.bears { color:#450a0a; background:var(--red); }
+
+    .decision-grid {
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;
+    }
+
+    .metric {
+      min-width:0; background:var(--inner); border:1px solid var(--border);
+      border-radius:12px; padding:15px 16px;
+    }
+
+    .metric .label {
+      color:var(--muted); font-size:11px; font-weight:700;
+      letter-spacing:1px; text-transform:uppercase;
+    }
+
+    .metric .value {
+      margin-top:5px; font-size:19px; font-weight:750;
+      overflow-wrap:anywhere;
+    }
+
+    .levels-title {
+      margin:22px 0 10px; color:var(--muted);
+      font-size:12px; font-weight:700; letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    .level-grid {
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;
+    }
+
+    .level .value { font-size:23px; }
+    .level.support .value { color:var(--green); }
+    .level.resistance .value { color:var(--red); }
+
+    .level-note {
+      color:var(--muted); font-size:12px; margin:9px 2px 0;
+    }
+
+    .notice {
+      display:none; margin-top:16px; padding:13px 15px;
+      border:1px solid var(--border); border-radius:11px;
+      background:#172337; color:#cbd5e1; font-size:13px;
+    }
+
+    .reason { margin:0; color:#dbeafe; font-size:15px; }
+    .updated { margin-top:15px; color:var(--muted); font-size:12px; text-align:right; }
+
+
+    .access-gate { width:100%; max-width:540px; margin:6vh auto 28px; }
+    .access-card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:28px; box-shadow:0 16px 40px rgba(0,0,0,.25); }
+    .access-card h1 { margin:10px 0; text-align:center; }
+    .access-copy,.access-small { color:#cbd5e1; font-size:13px; text-align:center; }
+    .access-card label { display:block; margin:18px 0 7px; color:var(--text); font-size:13px; font-weight:700; }
+    .access-card input { width:100%; padding:13px 14px; border:1px solid var(--border); border-radius:10px; background:#0b1220; color:white; font-size:16px; }
+    .access-card button { width:100%; margin-top:14px; }
+    .access-card #otp-area { margin-top:8px; }
+    .access-status { min-height:22px; color:var(--blue); font-size:13px; text-align:center; }
+    .payment-link { display:block; margin-top:18px; color:var(--green); text-align:center; font-size:14px; font-weight:800; text-decoration:none; }
+    .access-small { font-size:11px; margin-bottom:0; }
+    #dashboard-app[hidden], #access-gate[hidden] { display:none !important; }
+
+    /* LEARNING CENTER */
+
+    .learning-launch {
+      text-align:center;
+      padding:22px;
+    }
+
+    .learning-launch h2 {
+      margin:0 0 7px;
+      font-size:19px;
+    }
+
+    .learning-launch p {
+      margin:0 0 17px;
+      color:#cbd5e1;
+      font-size:13px;
+    }
+
+    .learn-intro {
+      margin:9px 0 18px; color:#cbd5e1; font-size:14px;
+    }
+
+    .learn-grid {
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;
+    }
+
+    .learn-item {
+      min-width:0; padding:16px; background:var(--inner);
+      border:1px solid var(--border); border-radius:12px;
+    }
+
+    .learn-item h3 {
+      margin:0 0 7px; font-size:15px; color:#f8fafc;
+    }
+
+    .learn-item p {
+      margin:0 0 10px; color:#cbd5e1; font-size:13px;
+    }
+
+    .learn-item a {
+      color:var(--blue); font-size:13px;
+      font-weight:700; text-decoration:none;
+    }
+
+    .learn-item a:hover { text-decoration:underline; }
+
+    .learn-footer {
+      margin:16px 0 0; padding:13px 15px;
+      border-left:3px solid var(--gold); background:#172337;
+      color:#cbd5e1; font-size:12px;
+    }
+
+    .footer {
+      display:flex; justify-content:center; align-items:center;
+      gap:14px; flex-wrap:wrap; margin-top:20px;
+    }
+
+    button {
+      border:0; border-radius:999px; padding:11px 22px;
+      background:var(--blue); color:#082f49;
+      font-size:14px; font-weight:800; cursor:pointer;
+      transition:background .2s ease, transform .2s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background:#7dd3fc;
+      transform:translateY(-1px);
+    }
+
+    button:focus-visible {
+      outline:2px solid white;
+      outline-offset:3px;
+    }
+
+    button:disabled { opacity:.55; cursor:wait; }
+
+    .learning-toggle {
+      background:var(--green);
+      color:#052e24;
+      min-width:190px;
+    }
+
+    .learning-toggle:hover:not(:disabled) {
+      background:#6ee7b7;
+    }
+
+    .close-learning {
+      display:block;
+      margin:18px auto 0;
+      background:#334155;
+      color:#e5edf7;
+    }
+
+    .close-learning:hover:not(:disabled) {
+      background:#475569;
+    }
+
+    [hidden] { display:none !important; }
+
+    .status { min-height:18px; color:var(--muted); font-size:12px; }
+
+    .disclaimer {
+      max-width:760px; margin:18px auto 0;
+      color:var(--muted); font-size:11px; text-align:center;
+    }
+
+    @media(max-width:520px) {
+      body { padding:18px 12px; }
+      .card { padding:18px; border-radius:15px; }
+      .decision-grid,.level-grid {
+        grid-template-columns:1fr 1fr; gap:9px;
+      }
+      .learn-grid { grid-template-columns:1fr; }
+      .metric { padding:12px; }
+      .metric .value { font-size:17px; }
+      .level .value { font-size:20px; }
+      .decision-head {
+        align-items:flex-start; flex-direction:column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section id="access-gate" class="access-gate" aria-labelledby="access-title">
+    <div class="access-card">
+      <div class="brand">TRADING 500 INVESTMENTS</div>
+      <h1 id="access-title">Member Dashboard Access</h1>
+      <p class="access-copy">A valid annual membership is required. Enter the email address used for your Square payment. We will send a one-time verification code to that address.</p>
+      <label for="member-email">Payment email address</label>
+      <input id="member-email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254">
+      <button id="send-code-button" type="button">Send verification code</button>
+      <div id="otp-area" hidden>
+        <label for="member-code">Six-digit verification code</label>
+        <input id="member-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
+        <button id="verify-code-button" type="button">Verify and open Dashboard</button>
+      </div>
+      <p id="access-status" class="access-status" role="status" aria-live="polite"></p>
+      <a class="payment-link" href="https://square.link/u/MB6vl84y" target="_blank" rel="noopener">Not a member yet? Pay $9.97 for 12 months</a>
+      <p class="access-small">One-time payment. No automatic renewal. Access is valid for 12 months from the verified payment date.</p>
+    </div>
+  </section>
+
+  <main class="wrap" id="dashboard-app" hidden>
+
+    <header class="header">
+      <div class="brand">Trading 500 Investments</div>
+      <h1>Market Decision Dashboard</h1>
+      <div class="subtitle">SPY — Paper Trading Decision</div>
+    </header>
+
+    <!-- SPY PRICE -->
+
+    <section class="card">
+      <div class="price-label">SPY Market Price</div>
+      <div class="price" id="spy-price">--</div>
+      <div class="ticker">SPDR S&amp;P 500 ETF</div>
+    </section>
+
+    <!-- TRADING DECISION -->
+
+    <section class="card">
+      <div class="decision-head">
+        <h2>Trading Decision</h2>
+        <span id="decision-badge" class="badge cash">LOADING</span>
+      </div>
+
+      <div class="decision-grid">
+        <div class="metric">
+          <div class="label">Favors</div>
+          <div class="value" id="favors">--</div>
+        </div>
+
+        <div class="metric">
+          <div class="label">Play</div>
+          <div class="value" id="play">--</div>
+        </div>
+
+        <div class="metric">
+          <div class="label">Strikes</div>
+          <div class="value" id="strikes">--</div>
+        </div>
+
+        <div class="metric">
+          <div class="label">Expiration</div>
+          <div class="value" id="expiration">--</div>
+        </div>
+      </div>
+
+      <div class="levels-title">Market Reference Levels</div>
+
+      <div class="level-grid">
+        <div class="metric level support">
+          <div class="label">Support</div>
+          <div class="value" id="support">--</div>
+        </div>
+
+        <div class="metric level resistance">
+          <div class="label">Resistance</div>
+          <div class="value" id="resistance">--</div>
+        </div>
+      </div>
+
+      <p class="level-note">
+        These are reference levels for evaluating entries, monitoring risk,
+        and planning exits. They are not guaranteed turning points or price targets.
+      </p>
+
+      <div class="notice" id="cash-notice">
+        The current recommendation is to remain in cash.
+        No new spread is being recommended.
+      </div>
+    </section>
+
+    <!-- MARKET ASSESSMENT -->
+
+    <section class="card">
+      <div class="section-label">Market Assessment</div>
+      <p class="reason" id="reason">Loading current market assessment…</p>
+      <div class="updated">
+        Last updated: <span id="updated-at">--</span>
+      </div>
+    </section>
+
+    <!-- LEARNING CENTER ACCESS BUTTON -->
+
+    <section class="card learning-launch">
+      <h2>Learning Center</h2>
+      <p>
+        Learn how to understand the Dashboard, market assessments,
+        trading strategies, and investment concepts.
+      </p>
+
+      <button
+        class="learning-toggle"
+        id="learning-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="dashboard-learning">
+        Open Learning Center
+      </button>
+    </section>
+
+    <!-- LEARNING CENTER CONTENT -->
+
+    <section class="card" id="dashboard-learning" hidden>
+      <div class="section-label">Learn How to Read Your Dashboard</div>
+
+      <p class="learn-intro">
+        Use these short learning links to understand the information shown above.
+        The educational material explains the concepts; the Dashboard displays
+        the current paper-trading assessment.
+      </p>
+
+      <div class="learn-grid">
+
+        <article class="learn-item">
+          <h3>1. Market Assessment</h3>
+          <p>
+            Learn how market direction, momentum, and changing conditions can
+            influence a trading assessment. A market bias is an interpretation,
+            not a certainty.
+          </p>
+          <a href="https://trading500.investments/prosper.html"
+             target="_blank" rel="noopener">
+            Open the Trading 500 learning guide →
+          </a>
+        </article>
+
+        <article class="learn-item">
+          <h3>2. Favors: BULLS, BEARS, or CASH</h3>
+          <p>
+            BULLS indicates a bullish bias; BEARS indicates a bearish bias;
+            CASH means conditions do not currently support a qualifying trade
+            under the system's rules.
+          </p>
+          <a href="https://trading500.investments/prosper.html"
+             target="_blank" rel="noopener">
+            Review the learning guide →
+          </a>
+        </article>
+
+        <article class="learn-item">
+          <h3>3. Bull Call Spread</h3>
+          <p>
+            A defined-risk options strategy that combines buying one call and
+            selling another call with a higher strike, generally using the
+            same expiration.
+          </p>
+          <a href="https://www.optionseducation.org/strategies/all-strategies/bull-call-spread"
+             target="_blank" rel="noopener">
+            Learn about Bull Call Spreads →
+          </a>
+        </article>
+
+        <article class="learn-item">
+          <h3>4. Bear Put Spread</h3>
+          <p>
+            A defined-risk bearish options strategy that combines buying one
+            put and selling another put with a lower strike, generally using
+            the same expiration.
+          </p>
+          <a href="https://www.optionseducation.org/strategies/all-strategies/bear-put-spread"
+             target="_blank" rel="noopener">
+            Learn about Bear Put Spreads →
+          </a>
+        </article>
+
+        <article class="learn-item">
+          <h3>5. Strikes and Expiration</h3>
+          <p>
+            The strike prices identify the option contracts used in a spread.
+            The expiration date identifies when those contracts expire.
+            Both affect cost, risk, and potential outcomes.
+          </p>
+          <a href="https://www.optionseducation.org/optionsoverview"
+             target="_blank" rel="noopener">
+            Understand options fundamentals →
+          </a>
+        </article>
+
+        <article class="learn-item">
+          <h3>6. Support and Resistance</h3>
+          <p>
+            These are reference areas that traders may monitor when evaluating
+            price behavior. They are not guaranteed turning points, targets,
+            or automatic entry and exit signals.
+          </p>
+          <a href="https://trading500.investments/prosper.html"
+             target="_blank" rel="noopener">
+            Explore the Trading 500 guide →
+          </a>
+        </article>
+
+        <article class="learn-item">
+          <h3>7. CASH — NO TRADE</h3>
+          <p>
+            Not trading is also a decision. When the conditions do not meet
+            the system's criteria, staying in cash can help avoid forcing
+            a low-quality setup.
+          </p>
+          <a href="https://trading500.investments/prosper.html"
+             target="_blank" rel="noopener">
+            Review the learning guide →
+          </a>
+        </article>
+
+        <article class="learn-item">
+          <h3>8. Long-Term SPY Investing</h3>
+          <p>
+            Long-term ETF investing is different from short-term options
+            trading. Learn how exchange-traded funds work before considering
+            a buy-and-hold approach.
+          </p>
+          <a href="https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-2"
+             target="_blank" rel="noopener">
+            Learn ETF basics at Investor.gov →
+          </a>
+        </article>
+
+        <article class="learn-item">
+          <h3>9. Practice Before Trading</h3>
+          <p>
+            Study how vertical spreads work, including their maximum risk,
+            maximum potential gain, breakeven, and expiration outcomes.
+            Practice before risking real money.
+          </p>
+          <a href="https://www.optionseducation.org/theoptionseducationcenter/learning-resources-by-topic/simple-spreads-and-verticals"
+             target="_blank" rel="noopener">
+            Study simple spreads and verticals →
+          </a>
+        </article>
+
+      </div>
+
+      <p class="learn-footer">
+        <strong>How the two parts work together:</strong>
+        The Trading 500 guide teaches the concepts and strategies.
+        This Dashboard presents the system's current market assessment
+        and paper-trading information. The Dashboard does not place orders,
+        guarantee results, or replace independent risk evaluation.
+      </p>
+
+      <button
+        class="close-learning"
+        id="close-learning"
+        type="button">
+        Close Learning Center
+      </button>
+    </section>
+
+    <!-- DASHBOARD CONTROLS -->
+
+    <div class="footer">
+      <button type="button" class="close-learning" onclick="logoutDashboard()">Sign out</button>
+      <button
+        id="refresh-button"
+        type="button"
+        onclick="loadDashboard(true)">
+        Refresh Dashboard
+      </button>
+
+      <span class="status" id="status" aria-live="polite"></span>
+    </div>
+
+    <p class="disclaimer">
+      For educational and paper-trading purposes only.
+      Market conditions can change quickly. Reference levels and spread
+      ideas do not guarantee results. Always evaluate risk before placing any trade.
+    </p>
+
+  </main>
+
+  <script>
+    let lastSuccessfulData = null;
+    let sessionToken = '';
+    let memberEmail = '';
+    let refreshTimer = null;
+
+    function setText(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value == null || value === '' ? '--' : String(value);
+    }
+    function accessMessage(message, isError) {
+      const el = document.getElementById('access-status');
+      el.textContent = message || '';
+      el.style.color = isError ? '#f87171' : '#38bdf8';
+    }
+    function showDashboard(token, email) {
+      sessionToken = token; memberEmail = email;
+      document.getElementById('access-gate').hidden = true;
+      document.getElementById('dashboard-app').hidden = false;
+      loadDashboard(false);
+      if (refreshTimer) clearInterval(refreshTimer);
+      refreshTimer = window.setInterval(function(){ loadDashboard(false); }, 60000);
+    }
+    function callServer(method, args, success, failure) {
+      if (!(window.google && google.script && google.script.run)) {
+        failure({message:'Open this page from the deployed Google Apps Script web app.'}); return;
+      }
+      const runner = google.script.run.withSuccessHandler(success).withFailureHandler(failure);
+      runner[method].apply(runner, args);
+    }
+    document.getElementById('send-code-button').addEventListener('click', function(){
+      const email = document.getElementById('member-email').value.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { accessMessage('Enter a valid email address.', true); return; }
+      const button=this; button.disabled=true; accessMessage('Checking membership and sending your code…');
+      callServer('requestAccessCode',[email],function(r){
+        button.disabled=false;
+        if (!r || !r.ok) { accessMessage(r && r.message ? r.message : 'Unable to send a code.', true); return; }
+        document.getElementById('otp-area').hidden=false;
+        document.getElementById('member-code').focus();
+        accessMessage('A verification code has been sent. Check your inbox and spam folder.');
+      },function(e){button.disabled=false;accessMessage(e && e.message ? e.message : 'Request failed. Try again.',true);});
+    });
+    document.getElementById('verify-code-button').addEventListener('click', function(){
+      const email=document.getElementById('member-email').value.trim().toLowerCase();
+      const code=document.getElementById('member-code').value.trim();
+      if (!/^\d{6}$/.test(code)) { accessMessage('Enter the six-digit code.',true); return; }
+      const button=this; button.disabled=true; accessMessage('Verifying your code…');
+      callServer('verifyAccessCode',[email,code],function(r){
+        button.disabled=false;
+        if (!r || !r.ok) { accessMessage(r && r.message ? r.message : 'Code verification failed.',true); return; }
+        try { sessionStorage.setItem('t500_session',r.sessionToken); sessionStorage.setItem('t500_email',email); } catch(e) {}
+        showDashboard(r.sessionToken,email);
+      },function(e){button.disabled=false;accessMessage(e && e.message ? e.message : 'Verification failed.',true);});
+    });
+    function renderDashboard(data) {
+      if (!data || !data.available) {
+        if (data && data.expired) { logoutDashboard('Your membership or session has expired.'); return; }
+        setText('status',data && data.message ? data.message : 'Dashboard data is not available yet.'); return;
+      }
+      lastSuccessfulData=data;
+      setText('spy-price',data.spy); setText('favors',data.favors); setText('play',data.play);
+      setText('strikes',data.strikes); setText('expiration',data.expiration);
+      setText('support',data.support); setText('resistance',data.resistance);
+      setText('reason',data.reason); setText('updated-at',data.updatedAt);
+      const badge=document.getElementById('decision-badge');
+      badge.className='badge '+(data.favors==='BULLS'?'bulls':data.favors==='BEARS'?'bears':'cash');
+      badge.textContent=data.favors==='BULLS'?'BULLISH':data.favors==='BEARS'?'BEARISH':'CASH';
+      document.getElementById('cash-notice').style.display=data.favors==='CASH'?'block':'none';
+      setText('status','Dashboard updated.');
+    }
+    function loadDashboard(manual) {
+      if (!sessionToken) return;
+      const button=document.getElementById('refresh-button'); const status=document.getElementById('status');
+      if (manual) status.textContent='Refreshing…'; if(button) button.disabled=true;
+      callServer('getDashboardData',[sessionToken],function(data){renderDashboard(data);if(button)button.disabled=false;},function(error){
+        status.textContent=lastSuccessfulData?'Refresh failed. Showing the last successful update.':'Unable to load dashboard data.';
+        if(button)button.disabled=false; console.error(error);
+      });
+    }
+    function logoutDashboard(message) {
+      if (sessionToken) callServer('logoutDashboard',[sessionToken],function(){},function(){});
+      sessionToken=''; memberEmail=''; if(refreshTimer)clearInterval(refreshTimer);
+      try{sessionStorage.removeItem('t500_session');sessionStorage.removeItem('t500_email');}catch(e){}
+      document.getElementById('dashboard-app').hidden=true; document.getElementById('access-gate').hidden=false;
+      document.getElementById('otp-area').hidden=true; document.getElementById('member-code').value='';
+      accessMessage(message || 'You have been signed out.');
+    }
+    function setLearningVisibility(show) {
+      const learning=document.getElementById('dashboard-learning'); const toggle=document.getElementById('learning-toggle');
+      learning.hidden=!show; toggle.textContent=show?'Close Learning Center':'Open Learning Center';
+      toggle.setAttribute('aria-expanded',String(show));
+      (show?learning:toggle).scrollIntoView({behavior:'smooth',block:show?'start':'center'});
+    }
+    document.addEventListener('DOMContentLoaded',function(){
+      document.getElementById('learning-toggle').addEventListener('click',function(){
+        const learning=document.getElementById('dashboard-learning'); setLearningVisibility(learning.hidden);
+      });
+      document.getElementById('close-learning').addEventListener('click',function(){setLearningVisibility(false);});
+      document.getElementById('member-code').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('verify-code-button').click();});
+      let saved=''; let email=''; try{saved=sessionStorage.getItem('t500_session')||'';email=sessionStorage.getItem('t500_email')||'';}catch(e){}
+      if(saved && email){
+        callServer('getDashboardData',[saved],function(data){if(data && data.available){showDashboard(saved,email);}else{logoutDashboard('Please verify your membership again.');}},function(){logoutDashboard('Please verify your membership again.');});
+      }
+    });
+  </script>
+</body>
+</html>
 
