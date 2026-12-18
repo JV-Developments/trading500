@@ -1059,6 +1059,13 @@ function changeLanguage(lang) {
     document.getElementById("launch-title").innerHTML = translations[lang].launchTitle;
     document.getElementById("launch-description").innerHTML = translations[lang].launchDescription;
     document.getElementById("launch-button").innerHTML = translations[lang].launchButton;
+
+    // Envía al Panel el mismo idioma seleccionado en esta página.
+    const panelUrl = new URL(
+        "https://script.google.com/macros/s/AKfycbzBnzVcvpifLk8XwdkIjyex5Yi_DpVTlTaBI6FS5FPcOxFdpdZqTM4FaN_7-C4EiBhY/exec"
+    );
+    panelUrl.searchParams.set("lang", lang);
+    document.getElementById("launch-button").href = panelUrl.toString();
     document.getElementById("cover-subtitle").innerText = translations[lang].coverSubtitle;
     document.getElementById("index-title").innerText = translations[lang].indexTitle;
     document.getElementById("index-subtitle").innerText = translations[lang].indexSubtitle;
