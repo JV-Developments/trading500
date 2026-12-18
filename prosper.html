@@ -509,11 +509,22 @@ li {
         </select>
 
         <div id="broker-output" class="broker-results"></div>
-                    <!-- ACCESO AL PANEL EN VIVO ($69.97 TACHADO EN ROJO -> $9.97/AÑO) -->
+                    <!-- ACCESO AL PANEL: COMPRA NUEVA O INGRESO DE MIEMBROS -->
     <div class="broker-box" style="text-align: center; border-color: #38bdf8; margin-top: 30px;">
         <h3 id="launch-title" style="color: #38bdf8; margin-top: 0;"></h3>
         <p id="launch-description" style="text-align: center;"></p>
-        <a id="launch-button" href="https://script.google.com/macros/s/AKfycbzBnzVcvpifLk8XwdkIjyex5Yi_DpVTlTaBI6FS5FPcOxFdpdZqTM4FaN_7-C4EiBhY/exec" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 10px; padding: 12px 28px; background: #2563eb; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: bold;"></a>
+
+        <div class="broker-box" style="text-align: center; margin: 22px auto 14px; max-width: 680px; border-color: #34d399;">
+            <h3 id="purchase-title" style="color: #34d399; margin-top: 0;"></h3>
+            <p id="purchase-description" style="text-align: center;"></p>
+            <a id="purchase-button" href="https://square.link/u/MB6vl84y" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 10px; padding: 12px 28px; background: #059669; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: bold;"></a>
+        </div>
+
+        <div class="broker-box" style="text-align: center; margin: 14px auto 0; max-width: 680px; border-color: #38bdf8;">
+            <h3 id="member-title" style="color: #38bdf8; margin-top: 0;"></h3>
+            <p id="member-description" style="text-align: center;"></p>
+            <a id="member-button" href="https://script.google.com/macros/s/AKfycbzBnzVcvpifLk8XwdkIjyex5Yi_DpVTlTaBI6FS5FPcOxFdpdZqTM4FaN_7-C4EiBhY/exec?lang=en" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 10px; padding: 12px 28px; background: #2563eb; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: bold;"></a>
+        </div>
     </div>
 
 
@@ -576,8 +587,13 @@ const sectionIds = [
 const translations = {
 en: {
     launchTitle: "Live SPY Spreads Panel — <span style=\"text-decoration: line-through; text-decoration-color: #ef4444; text-decoration-thickness: 2px; color: #94a3b8;\">$69.97</span> <span style=\"color: #34d399;\">$9.97 / Year</span>",
-    launchDescription: "<strong>Unbeatable price &amp; service quality — 85% OFF Launch Offer!</strong> Access real-time SPY spread signals, institutional levels, and automated market commentary (updated every minute after 9:45 AM ET). <strong>One-time annual payment — No auto-renewal.</strong> <em>Limited-time offer for 1 month only; price returns to $69.97 afterward.</em>",
-    launchButton: "Open Live Panel (<span style=\"text-decoration: line-through; text-decoration-color: #ef4444; text-decoration-thickness: 2px; color: #cbd5e1;\">US$69.97</span> US$9.97 / Year)",
+    launchDescription: "Access real-time SPY spread signals, institutional levels, and automated market commentary, updated every minute after 9:45 AM ET. The goal is to make this practical market information accessible to more people.",
+    purchaseTitle: "New here? Get access",
+    purchaseDescription: "12-month access for <strong>US$9.97</strong>. One-time payment — no subscription and no automatic renewal.",
+    purchaseButton: "Get Access — Pay US$9.97",
+    memberTitle: "Already paid? Sign in",
+    memberDescription: "Enter the email address you used at checkout to request your access code.",
+    memberButton: "I’ve already paid — Sign in",
     title: "Simplified Keys to Trading\nand Investing in the\nS&P 500 Index",
     coverSubtitle: "Practical Tips to Success",
     homeButton: "Return to Home",
@@ -679,8 +695,13 @@ en: {
 
 es: {
     launchTitle: "Panel de Spreads de SPY en Vivo — <span style=\"text-decoration: line-through; text-decoration-color: #ef4444; text-decoration-thickness: 2px; color: #94a3b8;\">$69.97</span> <span style=\"color: #34d399;\">$9.97 / Año</span>",
-    launchDescription: "<strong>¡Precio y calidad de servicio inmejorables: 85% de DESCUENTO por lanzamiento!</strong> Accede a señales de spreads de SPY en tiempo real, niveles institucionales y comentarios automatizados del mercado (actualizados cada minuto después de las 9:45 a. m., hora del Este). <strong>Un solo pago anual: sin renovación automática.</strong> <em>Oferta por tiempo limitado, válida solo durante 1 mes; después, el precio volverá a US$69.97.</em>",
-    launchButton: "Abrir el Panel en Vivo (<span style=\"text-decoration: line-through; text-decoration-color: #ef4444; text-decoration-thickness: 2px; color: #cbd5e1;\">US$69.97</span> US$9.97 / Año)",
+    launchDescription: "Accede a señales de spreads de SPY, niveles institucionales y comentarios automatizados del mercado, actualizados cada minuto después de las 9:45 a. m., hora del Este. La idea es hacer que esta información práctica del mercado esté al alcance de más personas.",
+    purchaseTitle: "¿Aún no tienes acceso?",
+    purchaseDescription: "Obtén acceso durante 12 meses por <strong>US$9.97</strong>. Un solo pago, sin suscripción ni renovación automática.",
+    purchaseButton: "Obtener acceso — Pagar US$9.97",
+    memberTitle: "¿Ya realizaste el pago?",
+    memberDescription: "Introduce el correo electrónico que utilizaste durante la compra para solicitar tu código de acceso.",
+    memberButton: "Ya pagué — Entrar",
     title: "Claves simplificadas para hacer\ntrading e invertir en el\níndice S&P 500",
     coverSubtitle: "Consejos prácticos para alcanzar el éxito",
     homeButton: "Regresar a la portada",
@@ -782,8 +803,13 @@ es: {
 
 fr: {
     launchTitle: "Tableau des spreads SPY en direct — <span style=\"text-decoration: line-through; text-decoration-color: #ef4444; text-decoration-thickness: 2px; color: #94a3b8;\">69,97 $</span> <span style=\"color: #34d399;\">9,97 $ / an</span>",
-    launchDescription: "<strong>Un prix et une qualité de service imbattables : 85 % de réduction pour le lancement !</strong> Accédez aux signaux de spreads SPY en temps réel, aux niveaux institutionnels et aux commentaires automatisés du marché (mis à jour chaque minute après 9 h 45, heure de l’Est). <strong>Paiement annuel unique, sans renouvellement automatique.</strong> <em>Offre limitée à un mois ; ensuite, le prix reviendra à US$69.97.</em>",
-    launchButton: "Ouvrir le tableau en direct (<span style=\"text-decoration: line-through; text-decoration-color: #ef4444; text-decoration-thickness: 2px; color: #cbd5e1;\">US$69.97</span> US$9.97 / an)",
+    launchDescription: "Accédez aux signaux de spreads SPY, aux niveaux institutionnels et aux commentaires automatisés du marché, mis à jour chaque minute après 9 h 45, heure de l’Est. L’objectif est de rendre ces informations pratiques sur le marché accessibles au plus grand nombre.",
+    purchaseTitle: "Nouveau ici ? Obtenez l’accès",
+    purchaseDescription: "Accès pendant 12 mois pour <strong>9,97 $ US</strong>. Paiement unique, sans abonnement ni renouvellement automatique.",
+    purchaseButton: "Obtenir l’accès — Payer 9,97 $ US",
+    memberTitle: "Vous avez déjà payé ?",
+    memberDescription: "Saisissez l’adresse e-mail utilisée lors de l’achat pour demander votre code d’accès.",
+    memberButton: "J’ai déjà payé — Me connecter",
     title: "Clés simplifiées pour trader\net investir dans l’indice\nS&P 500",
     coverSubtitle: "Conseils pratiques pour réussir",
     homeButton: "Retour à la page d’accueil",
@@ -1058,14 +1084,19 @@ function changeLanguage(lang) {
     document.getElementById("home-btn").innerText = translations[lang].homeButton;
     document.getElementById("launch-title").innerHTML = translations[lang].launchTitle;
     document.getElementById("launch-description").innerHTML = translations[lang].launchDescription;
-    document.getElementById("launch-button").innerHTML = translations[lang].launchButton;
+    document.getElementById("purchase-title").innerHTML = translations[lang].purchaseTitle;
+    document.getElementById("purchase-description").innerHTML = translations[lang].purchaseDescription;
+    document.getElementById("purchase-button").innerHTML = translations[lang].purchaseButton;
+    document.getElementById("member-title").innerHTML = translations[lang].memberTitle;
+    document.getElementById("member-description").innerHTML = translations[lang].memberDescription;
+    document.getElementById("member-button").innerHTML = translations[lang].memberButton;
 
-    // Envía al Panel el mismo idioma seleccionado en esta página.
+    // El acceso de miembros conserva el idioma elegido en esta página.
     const panelUrl = new URL(
         "https://script.google.com/macros/s/AKfycbzBnzVcvpifLk8XwdkIjyex5Yi_DpVTlTaBI6FS5FPcOxFdpdZqTM4FaN_7-C4EiBhY/exec"
     );
     panelUrl.searchParams.set("lang", lang);
-    document.getElementById("launch-button").href = panelUrl.toString();
+    document.getElementById("member-button").href = panelUrl.toString();
     document.getElementById("cover-subtitle").innerText = translations[lang].coverSubtitle;
     document.getElementById("index-title").innerText = translations[lang].indexTitle;
     document.getElementById("index-subtitle").innerText = translations[lang].indexSubtitle;
