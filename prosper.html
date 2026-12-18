@@ -1,6 +1,7 @@
 <script>
 function changeLanguage(lang) {
     if (!translations[lang]) return;
+
     const buttons = document.querySelectorAll(".lang-btn");
     buttons.forEach(btn => btn.classList.remove("active"));
 
@@ -8,16 +9,16 @@ function changeLanguage(lang) {
     if (activeBtn) activeBtn.classList.add("active");
 
     document.documentElement.lang = lang;
-    renderPlatformIntro(lang);
+    if (typeof renderPlatformIntro === "function") renderPlatformIntro(lang);
 
     document.getElementById("main-title").innerText = translations[lang].title;
-    document.getElementById("home-btn").innerText = translations[lang].homeButton;
-    document.getElementById("cover-subtitle").innerText = translations[lang].coverSubtitle;
+    if (document.getElementById("home-btn")) document.getElementById("home-btn").innerText = translations[lang].homeButton;
+    if (document.getElementById("cover-subtitle")) document.getElementById("cover-subtitle").innerText = translations[lang].coverSubtitle;
     document.getElementById("index-title").innerText = translations[lang].indexTitle;
     document.getElementById("index-subtitle").innerText = translations[lang].indexSubtitle;
     document.getElementById("contents-heading").innerText = translations[lang].contentsHeading;
 
-    buildNavigation(lang);
+    if (typeof buildNavigation === "function") buildNavigation(lang);
 
     sectionIds.forEach(sec => {
         document.getElementById(sec + "-heading").innerText =
@@ -32,16 +33,18 @@ function changeLanguage(lang) {
             container.appendChild(p);
         });
 
-        if (sec === "spy" && lang === "es") {
+        if (sec === "spy" && lang === "es" && typeof getSpySectorDataForDisplay === "function") {
             const sectorData = getSpySectorDataForDisplay();
             renderSpySectorBreakdown(sectorData.data, sectorData.status === "fallback" ? "fallback" : "cached");
         }
 
-        const backLink = document.createElement("a");
-        backLink.className = "back-to-contents";
-        backLink.href = "#contents-heading";
-        backLink.textContent = translations[lang].backToContents;
-        container.appendChild(backLink);
+        if (translations[lang].backToContents) {
+            const backLink = document.createElement("a");
+            backLink.className = "back-to-contents";
+            backLink.href = "#contents-heading";
+            backLink.textContent = translations[lang].backToContents;
+            container.appendChild(backLink);
+        }
     });
 
     const panelData = {
@@ -73,7 +76,6 @@ function changeLanguage(lang) {
     setupTickers();
 }
 
-/* Selector de brokers */
 const brokerData = {
     usa: [
         "Robinhood (No fees for options)",
@@ -137,7 +139,6 @@ function updateBrokers() {
     }
 }
 
-/* Cotizaciones dinámicas mediante el widget de TradingView. */
 const tickerSymbols = {
     "SPY": "AMEX:SPY",
     "AAPL": "NASDAQ:AAPL",
@@ -225,15 +226,14 @@ function setupTickers() {
         let tooltip = ticker.querySelector(".ticker-tooltip");
         if (!tooltip) {
             tooltip = document.createElement("span");
-            tooltip.className = "ticker-tooltip";
-            ticker.appendChild(tooltip);
-        }
-        const load = () => loadTickerWidget(ticker, tooltip);
-        ticker.addEventListener("mouseenter", load, { once: true });
+tooltip.className = "ticker-tooltip";
+ticker.appendChild(tooltip);
+}
+const load = () => loadTickerWidget(ticker, tooltip);
+ticker.addEventListener("mouseenter", load, { once: true });
 ticker.addEventListener("focus", load, { once: true });
 });
 }
-/* Inglés por defecto. La URL ?lang=en/es/fr tiene prioridad sobre la preferencia guardada. */
 document.addEventListener("DOMContentLoaded", () => {
 document.querySelectorAll(".lang-btn").forEach(button => {
 button.addEventListener("click", () => {
@@ -258,10 +258,10 @@ if (["en", "es", "fr"].includes(savedLanguage)) initialLanguage = savedLanguage;
 } catch (error) {}
 }
 changeLanguage(initialLanguage);
-refreshSpySectorData();
-    document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) refreshSpySectorData();
-    });
+if (typeof refreshSpySectorData === "function") refreshSpySectorData();
+document.addEventListener("visibilitychange", () => {
+if (!document.hidden && typeof refreshSpySectorData === "function") refreshSpySectorData();
+});
 });
 </script>
 </body>
