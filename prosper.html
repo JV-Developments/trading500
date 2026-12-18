@@ -1,7 +1,6 @@
 <script>
 function changeLanguage(lang) {
     if (!translations[lang]) return;
-
     const buttons = document.querySelectorAll(".lang-btn");
     buttons.forEach(btn => btn.classList.remove("active"));
 
