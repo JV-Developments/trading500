@@ -1,53 +1,127 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f172a">
+<meta name="description" content="Discover Trading 500 Investments. Learn and practice S&P 500 strategies with educational paper trading. Annual membership US$9.97.">
 <title>Trading 500 Investments</title>
 <style>
 *{box-sizing:border-box}
 body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#0f172a;color:#f8fafc;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:24px;text-align:center}
 .container{width:min(760px,100%);padding:34px 28px;background:#1e293b;border:1px solid #334155;border-radius:14px;box-shadow:0 14px 38px rgba(0,0,0,.32)}
-.language-bar{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;margin:0 0 34px}
+.language-bar{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;margin:0 0 30px}
 .lang-btn{border:1px solid #475569;border-radius:5px;background:transparent;color:#cbd5e1;padding:7px 13px;font:inherit;font-size:.92rem;cursor:pointer}
 .lang-btn:hover,.lang-btn:focus-visible,.lang-btn.active{color:#38bdf8;border-color:#38bdf8;background:#0f172a}
 h1{font-size:clamp(2rem,6vw,3rem);margin:0 0 10px;letter-spacing:-1px;background:linear-gradient(to right,#38bdf8,#3b82f6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-p{color:#94a3b8;font-size:1.15rem;line-height:1.6;margin:0 auto;max-width:620px}
-.guide-link{display:inline-block;margin-top:24px;padding:12px 26px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;transition:background .2s ease,transform .2s ease}
+#welcome-text{color:#cbd5e1;font-size:1.12rem;line-height:1.6;margin:0 auto 24px;max-width:620px}
+.offer{max-width:590px;margin:0 auto;padding:25px 22px 23px;border:1px solid #2563eb;border-radius:12px;background:linear-gradient(145deg,#172554,#172033 75%);box-shadow:0 10px 28px rgba(0,0,0,.2)}
+.offer-kicker{margin:0 0 8px;color:#7dd3fc;font-size:.82rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.offer h2{margin:0 0 10px;color:#f8fafc;font-size:clamp(1.35rem,4vw,1.8rem);line-height:1.25}
+.offer-description{max-width:490px;margin:0 auto 17px;color:#cbd5e1;font-size:1rem;line-height:1.55}
+.price-line{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:10px;margin:4px 0 2px}
+.old-price{color:#cbd5e1;font-size:1.15rem;text-decoration:line-through;text-decoration-thickness:2px}
+.new-price{color:#34d399;font-size:clamp(2.4rem,8vw,3.25rem);font-weight:800;letter-spacing:-1.5px}
+.term{margin:0 0 14px;color:#e2e8f0;font-size:1rem;font-weight:600}
+.offer-terms{margin:0 auto 19px;color:#cbd5e1;font-size:.88rem;line-height:1.55;max-width:490px}
+.join-link{display:inline-block;padding:13px 27px;border-radius:7px;background:#16a34a;color:#fff;text-decoration:none;font-weight:800;font-size:1rem;transition:background .2s ease,transform .2s ease}
+.join-link:hover,.join-link:focus-visible{background:#15803d;transform:translateY(-1px)}
+.guide-area{margin-top:24px}
+.guide-intro{margin:0 auto 2px;color:#94a3b8;font-size:.96rem;line-height:1.5}
+.guide-link{display:inline-block;margin-top:12px;padding:11px 24px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;transition:background .2s ease,transform .2s ease}
 .guide-link:hover,.guide-link:focus-visible{background:#1d4ed8;transform:translateY(-1px)}
-@media(max-width:480px){.container{padding:26px 18px}.language-bar{gap:8px;margin-bottom:28px}.lang-btn{padding:7px 10px;font-size:.85rem}}
+.disclaimer{margin:22px auto 0;color:#64748b;font-size:.76rem;line-height:1.45;max-width:590px}
+@media(max-width:480px){body{padding:15px}.container{padding:25px 17px}.language-bar{gap:8px;margin-bottom:25px}.lang-btn{padding:7px 10px;font-size:.85rem}.offer{padding:22px 15px}.join-link{width:100%;padding:13px 15px}.old-price{font-size:1.05rem}}
 </style>
 </head>
 <body>
 <main class="container">
   <nav class="language-bar" aria-label="Select language">
-    <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">English</button>
-    <button class="lang-btn active" type="button" data-lang="es" aria-pressed="true">Español</button>
-        <button class="lang-btn" type="button" data-lang="fr" aria-pressed="false">Français</button>
+    <button class="lang-btn active" type="button" data-lang="en" aria-pressed="true">English</button>
+    <button class="lang-btn" type="button" data-lang="es" aria-pressed="false">Español</button>
+    <button class="lang-btn" type="button" data-lang="fr" aria-pressed="false">Français</button>
   </nav>
+
   <h1 id="page-title">Trading 500 Investments</h1>
-  <p id="welcome-text">Bienvenido. Consulta nuestra guía para comenzar.</p>
-  <a class="guide-link" id="guide-link" href="prosper.html?lang=es">Abrir la guía</a>
+  <p id="welcome-text">Learn and practice S&amp;P 500 trading strategies through an educational paper-trading experience.</p>
+
+  <section class="offer" aria-labelledby="offer-title">
+    <p class="offer-kicker" id="offer-kicker">Launch offer · 85% OFF</p>
+    <h2 id="offer-title">Start practicing with Trading 500 today!</h2>
+    <p class="offer-description" id="offer-description">Explore market conditions, learn structured strategies, and practice disciplined decision-making without risking real investment capital.</p>
+    <div class="price-line">
+      <span class="old-price" id="old-price">US$69.97</span>
+      <span class="new-price" id="new-price">US$9.97</span>
+    </div>
+    <p class="term" id="term">12 months of membership</p>
+    <p class="offer-terms" id="offer-terms">One-time payment. No automatic renewal. Your annual membership price is US$9.97 and will remain fixed.</p>
+    <a class="join-link" id="join-link" href="https://script.google.com/macros/s/AKfycbzBnzVcvpifLk8XwdkIjyex5Yi_DpVTlTaBI6FS5FPcOxFdpdZqTM4FaN_7-C4EiBhY/exec">Join Trading 500</a>
+  </section>
+
+  <div class="guide-area">
+    <p class="guide-intro" id="guide-intro">Would you like to learn more about the platform?</p>
+    <a class="guide-link" id="guide-link" href="prosper.html?lang=en">Open the guide</a>
+  </div>
+
+  <p class="disclaimer" id="disclaimer">Educational paper trading only. No real-money trades are executed. This platform does not provide investment advice or guarantee results.</p>
 </main>
 <script>
 (function(){
   "use strict";
+  const JOIN_URL="https://script.google.com/macros/s/AKfycbzBnzVcvpifLk8XwdkIjyex5Yi_DpVTlTaBI6FS5FPcOxFdpdZqTM4FaN_7-C4EiBhY/exec";
   const copy={
-    es:{title:"Trading 500 Investments",welcome:"Bienvenido. Consulta nuestra guía para comenzar.",button:"Abrir la guía",lang:"es"},
-    en:{title:"Trading 500 Investments",welcome:"Welcome. Explore our guide and learn how to get started.",button:"Open the guide",lang:"en"},
-    fr:{title:"Trading 500 Investments",welcome:"Bienvenue. Consultez notre guide pour commencer.",button:"Ouvrir le guide",lang:"fr"}
+    en:{
+      welcome:"Learn and practice S&P 500 trading strategies through an educational paper-trading experience.",
+      kicker:"Launch offer · 85% OFF",
+      offerTitle:"Start practicing with Trading 500 today!",
+      description:"Explore market conditions, learn structured strategies, and practice disciplined decision-making without risking real investment capital.",
+      oldPrice:"US$69.97",newPrice:"US$9.97",term:"12 months of membership",
+      terms:"One-time payment. No automatic renewal. Your annual membership price is US$9.97 and will remain fixed.",
+      join:"Join Trading 500",guideIntro:"Would you like to learn more about the platform?",guide:"Open the guide",
+      disclaimer:"Educational paper trading only. No real-money trades are executed. This platform does not provide investment advice or guarantee results."
+    },
+    es:{
+      welcome:"Aprende y practica estrategias de trading del S&P 500 mediante una experiencia educativa de paper trading.",
+      kicker:"Oferta de lanzamiento · 85% DE DESCUENTO",
+      offerTitle:"¡Comienza a practicar hoy con Trading 500!",
+      description:"Explora las condiciones del mercado, aprende estrategias estructuradas y practica la toma disciplinada de decisiones sin arriesgar capital real.",
+      oldPrice:"US$69.97",newPrice:"US$9.97",term:"12 meses de membresía",
+      terms:"Un solo pago. Sin renovación automática. El precio anual de tu membresía es US$9.97 y permanecerá fijo.",
+      join:"Inscribirme en Trading 500",guideIntro:"¿Deseas conocer más sobre la plataforma?",guide:"Abrir la guía",
+      disclaimer:"Solo paper trading educativo. No se ejecutan operaciones con dinero real. Esta plataforma no ofrece asesoramiento de inversión ni garantiza resultados."
+    },
+    fr:{
+      welcome:"Apprenez et pratiquez des stratégies de trading sur le S&amp;P 500 grâce à une expérience éducative de paper trading.",
+      kicker:"Offre de lancement · 85 % DE RÉDUCTION",
+      offerTitle:"Commencez à pratiquer avec Trading 500 dès aujourd’hui !",
+      description:"Explorez les conditions du marché, découvrez des stratégies structurées et exercez-vous à prendre des décisions disciplinées sans risquer de capital réel.",
+      oldPrice:"69,97 $US",newPrice:"9,97 $US",term:"12 mois d’adhésion",
+      terms:"Paiement unique. Aucun renouvellement automatique. Le prix annuel de votre adhésion est de 9,97 $US et restera fixe.",
+      join:"Rejoindre Trading 500",guideIntro:"Vous souhaitez en savoir plus sur la plateforme ?",guide:"Ouvrir le guide",
+      disclaimer:"Paper trading à des fins éducatives uniquement. Aucune transaction avec de l’argent réel n’est exécutée. Cette plateforme ne fournit pas de conseils en investissement et ne garantit aucun résultat."
+    }
   };
   const buttons=document.querySelectorAll(".lang-btn");
-  const link=document.getElementById("guide-link");
+  const el=id=>document.getElementById(id);
   function setLanguage(lang){
-    if(!copy[lang]) lang="es";
-    const data=copy[lang];
-    document.documentElement.lang=data.lang;
-    document.title=data.title;
-    document.getElementById("welcome-text").textContent=data.welcome;
-    link.textContent=data.button;
-    link.href="prosper.html?lang="+lang;
+    if(!copy[lang]) lang="en";
+    const d=copy[lang];
+    document.documentElement.lang=lang;
+    document.title="Trading 500 Investments";
+    el("welcome-text").textContent=d.welcome;
+    el("offer-kicker").textContent=d.kicker;
+    el("offer-title").textContent=d.offerTitle;
+    el("offer-description").textContent=d.description;
+    el("old-price").textContent=d.oldPrice;
+    el("new-price").textContent=d.newPrice;
+    el("term").textContent=d.term;
+    el("offer-terms").textContent=d.terms;
+    el("join-link").textContent=d.join;
+    el("join-link").href=JOIN_URL;
+    el("guide-intro").textContent=d.guideIntro;
+    el("guide-link").textContent=d.guide;
+    el("guide-link").href="prosper.html?lang="+lang;
+    el("disclaimer").textContent=d.disclaimer;
     buttons.forEach(function(button){
       const active=button.dataset.lang===lang;
       button.classList.toggle("active",active);
@@ -56,11 +130,12 @@ p{color:#94a3b8;font-size:1.15rem;line-height:1.6;margin:0 auto;max-width:620px}
     try{localStorage.setItem("trading500-language",lang);}catch(error){}
   }
   buttons.forEach(function(button){button.addEventListener("click",function(){setLanguage(button.dataset.lang);});});
-let initial="en";
-try{
-  initial=localStorage.getItem("trading500-language")||"en";
-}catch(error){}
-setLanguage(initial);
+  const requested=new URLSearchParams(window.location.search).get("lang");
+  let initial=["en","es","fr"].includes(requested)?requested:"en";
+  if(!requested){
+    try{const saved=localStorage.getItem("trading500-language");if(["en","es","fr"].includes(saved))initial=saved;}catch(error){}
+  }
+  setLanguage(initial);
 })();
 </script>
 </body>
