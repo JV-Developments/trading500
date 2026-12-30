@@ -418,6 +418,65 @@ li {
 .session-cell b{display:block;color:#38bdf8;margin-bottom:4px}
 @media(max-width:620px){.session-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+
+/* Responsive consistency: desktop, tablet and mobile */
+*, *::before, *::after { box-sizing: border-box; }
+html { width: 100%; max-width: 100%; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+body { width: 100%; max-width: 100%; overflow-x: hidden; }
+img, video, canvas, svg { max-width: 100%; }
+.content-image, .cover-image { height: auto; }
+.guide-container {
+    width: min(880px, calc(100% - 40px));
+    min-width: 0;
+    padding: clamp(18px, 4vw, 40px);
+}
+.lang-navbar { padding: 12px clamp(12px, 3vw, 24px); gap: 8px; }
+.lang-btn { margin-left: 0; min-height: 38px; }
+.home-btn { min-height: 38px; display: inline-flex; align-items: center; }
+h1 { font-size: clamp(1.65rem, 4.5vw, 2.5rem); overflow-wrap: anywhere; }
+h2 { font-size: clamp(1.25rem, 3vw, 1.8rem); overflow-wrap: anywhere; }
+h3 { overflow-wrap: anywhere; }
+p, li { overflow-wrap: break-word; }
+table { display: block; max-width: 100%; overflow-x: auto; }
+pre, code { max-width: 100%; overflow-x: auto; }
+iframe { max-width: 100%; }
+input, select, button, textarea { max-width: 100%; }
+.broker-select { min-width: 0; }
+.approach-card, .session-cell, .broker-box { min-width: 0; }
+.ticker-tooltip, .term-tooltip-text {
+    max-width: min(86vw, 320px);
+    overflow-wrap: break-word;
+}
+@media (max-width: 760px) {
+    .guide-container { width: calc(100% - 28px); margin: 16px auto; }
+    .approach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lang-navbar { justify-content: center; flex-wrap: wrap; }
+    .home-btn { margin-right: auto; }
+}
+@media (max-width: 520px) {
+    .guide-container { width: calc(100% - 20px); margin: 10px auto; padding: 18px 14px; }
+    .lang-navbar { padding: 10px; gap: 7px; }
+    .home-btn { flex: 1 0 100%; justify-content: center; margin: 0 0 3px; }
+    .lang-btn { flex: 1 1 auto; padding: 8px 10px; font-size: .9rem; }
+    .approach-grid { grid-template-columns: 1fr; gap: 10px; }
+    h1 { font-size: clamp(1.55rem, 7vw, 1.9rem); line-height: 1.25; padding-bottom: 13px; }
+    h2 { font-size: 1.28rem; margin-top: 28px; scroll-margin-top: 100px; }
+    p { font-size: 1rem; line-height: 1.65; text-align: left; }
+    ul { padding-left: 21px; }
+    .platform-intro { padding: 15px; margin: 22px 0 30px; }
+    .session-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cover-frame { margin: 20px auto 30px; }
+    .cover-subtitle { font-size: clamp(8px, 2.4vw, 13px); padding: 1px 3px; }
+    .broker-box { padding: 14px; }
+    .broker-box a { max-width: 100%; white-space: normal; }
+}
+@media (max-width: 360px) {
+    .guide-container { width: calc(100% - 14px); padding: 15px 11px; }
+    .lang-btn { font-size: .82rem; padding: 7px 7px; }
+    .session-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+}
+
 </style>
 </head>
 
@@ -441,21 +500,6 @@ li {
     <section class="platform-intro" aria-labelledby="platform-intro-title">
         <h2 id="platform-intro-title">What Is Trading 500 Investments?</h2>
         <p class="intro-lead" id="platform-intro-lead"></p>
-        <div class="approach-grid">
-            <article class="approach-card">
-                <h3 id="approach-shares-title"></h3>
-                <p id="approach-shares-text"></p>
-            </article>
-            <article class="approach-card">
-                <h3 id="approach-spreads-title"></h3>
-                <p id="approach-spreads-text"></p>
-            </article>
-            <article class="approach-card">
-                <h3 id="approach-cash-title"></h3>
-                <p id="approach-cash-text"></p>
-            </article>
-        </div>
-        <p class="platform-disclaimer" id="platform-disclaimer"></p>
     </section>
 
     <h2 id="gettingStarted-heading"></h2>
@@ -547,7 +591,7 @@ li {
 const platformIntroTranslations = {
     en: {
         title: "What Is Trading 500 Investments?",
-        lead: "Trading 500 Investments is an educational project focused on the S&amp;P 500, combining a long-term investing perspective with a practical approach to market trading. Its Market Decision Dashboard is being developed to help users assess market conditions and understand when a bullish, bearish, or cash position may be appropriate.",
+        lead: "An educational guide to understanding the S&amp;P 500 and exploring the basics of investing and market trading.",
         sharesTitle: "SPY Shares — Long-Term Investing",
         sharesText: "Investors may choose to buy shares of the SPY ETF and hold them over the long term, seeking to participate in the performance of the S&amp;P 500. This approach does not require frequent trading, but the investment can lose value as well as gain value.",
         spreadsTitle: "Options Spreads — Active Trading",
@@ -558,7 +602,7 @@ const platformIntroTranslations = {
     },
     es: {
         title: "¿Qué es Trading 500 Investments?",
-        lead: "Trading 500 Investments es un proyecto educativo enfocado en el S&amp;P 500 que combina una perspectiva de inversión a largo plazo con un enfoque práctico del trading. Su Market Decision Dashboard está en desarrollo para ayudar a evaluar las condiciones del mercado y comprender cuándo podría ser apropiado un escenario alcista, bajista o permanecer en efectivo.",
+        lead: "Una guía educativa para comprender el S&amp;P 500 y explorar los fundamentos de la inversión y el trading en el mercado.",
         sharesTitle: "Participaciones de SPY — Inversión a largo plazo",
         sharesText: "El inversionista puede comprar participaciones del ETF SPY y mantenerlas a largo plazo, buscando participar en el desempeño del S&amp;P 500. Este enfoque no requiere operar constantemente, pero la inversión puede tanto subir como perder valor.",
         spreadsTitle: "Options Spreads — Trading activo",
@@ -569,7 +613,7 @@ const platformIntroTranslations = {
     },
     fr: {
         title: "Qu’est-ce que Trading 500 Investments ?",
-        lead: "Trading 500 Investments est un projet éducatif consacré au S&amp;P 500, qui associe une approche de l’investissement à long terme à une méthode pratique de trading. Son Market Decision Dashboard est en cours de développement afin d’aider à évaluer les conditions du marché et à comprendre quand un scénario haussier, baissier ou une position en liquidités pourrait être approprié.",
+        lead: "Un guide pédagogique pour comprendre le S&amp;P 500 et découvrir les principes de base de l’investissement et du trading.",
         sharesTitle: "Parts de SPY — Investissement à long terme",
         sharesText: "Les investisseurs peuvent choisir d’acheter des parts de l’ETF SPY et de les conserver à long terme afin de participer à l’évolution du S&amp;P 500. Cette approche ne nécessite pas de transactions fréquentes, mais la valeur de l’investissement peut aussi bien augmenter que diminuer.",
         spreadsTitle: "Options Spreads — Trading actif",
@@ -925,13 +969,6 @@ function renderPlatformIntro(lang) {
     if (!content) return;
     document.getElementById("platform-intro-title").textContent = content.title;
     document.getElementById("platform-intro-lead").innerHTML = content.lead;
-    document.getElementById("approach-shares-title").textContent = content.sharesTitle;
-    document.getElementById("approach-shares-text").innerHTML = content.sharesText;
-    document.getElementById("approach-spreads-title").textContent = content.spreadsTitle;
-    document.getElementById("approach-spreads-text").innerHTML = content.spreadsText;
-    document.getElementById("approach-cash-title").textContent = content.cashTitle;
-    document.getElementById("approach-cash-text").innerHTML = content.cashText;
-    document.getElementById("platform-disclaimer").textContent = content.disclaimer;
 }
 
 function buildNavigation(lang) {
