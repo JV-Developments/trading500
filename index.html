@@ -32,6 +32,57 @@ h1{font-size:clamp(2rem,6vw,3rem);margin:0 0 10px;letter-spacing:-1px;background
 .guide-link:hover,.guide-link:focus-visible{background:#1d4ed8;transform:translateY(-1px)}
 .disclaimer{margin:22px auto 0;color:#64748b;font-size:.76rem;line-height:1.45;max-width:590px}
 @media(max-width:480px){body{padding:15px}.container{padding:25px 17px}.language-bar{gap:8px;margin-bottom:25px}.lang-btn{padding:7px 10px;font-size:.85rem}.offer{padding:22px 15px}.join-link{width:100%;padding:13px 15px}.old-price{font-size:1.05rem}}
+
+
+/* Responsive consistency: desktop, tablet and mobile */
+*, *::before, *::after { box-sizing: border-box; }
+html { width: 100%; max-width: 100%; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+body {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    align-items: flex-start;
+    padding: clamp(12px, 3vw, 28px);
+}
+.container {
+    width: min(760px, 100%);
+    min-width: 0;
+    margin: auto;
+    padding: clamp(20px, 4vw, 34px);
+}
+.language-bar { gap: 9px 16px; }
+.lang-btn { min-height: 38px; }
+h1, h2, p, a, span { overflow-wrap: break-word; }
+.offer { width: 100%; min-width: 0; }
+.offer-description, .offer-terms { overflow-wrap: break-word; }
+.join-link, .guide-link { max-width: 100%; }
+@media (max-width: 600px) {
+    body { padding: 12px; }
+    .container { padding: 23px 17px; border-radius: 12px; }
+    .language-bar { margin-bottom: 23px; gap: 8px; }
+    .lang-btn { flex: 1 1 auto; padding: 8px 9px; font-size: .88rem; }
+    h1 { font-size: clamp(1.8rem, 8vw, 2.35rem); line-height: 1.12; letter-spacing: -.7px; }
+    #welcome-text { font-size: 1rem; line-height: 1.55; }
+    .offer { padding: 21px 15px; }
+    .offer h2 { font-size: clamp(1.3rem, 5.5vw, 1.65rem); }
+    .offer-description { font-size: .96rem; }
+    .price-line { gap: 7px 10px; }
+    .old-price { font-size: 1rem; }
+    .new-price { font-size: clamp(2.45rem, 12vw, 3rem); }
+    .term { font-size: .96rem; }
+    .offer-terms { font-size: .86rem; }
+    .join-link, .guide-link { width: 100%; text-align: center; padding: 13px 14px; }
+    .guide-area { margin-top: 22px; }
+    .disclaimer { font-size: .75rem; }
+}
+@media (max-width: 360px) {
+    body { padding: 8px; }
+    .container { padding: 19px 12px; }
+    .lang-btn { font-size: .82rem; padding: 7px 6px; }
+    .offer { padding: 18px 12px; }
+}
+
 </style>
 </head>
 <body>
